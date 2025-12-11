@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>URL Safety Checker</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8f9fa;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .container {
+        background: white;
+        padding: 30px 40px;
+        border-radius: 12px;
+        box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        width: 350px;
+      }
+
+      h1 {
+        font-size: 22px;
+        font-weight: 600;
+        color: #222;
+      }
+
+      input {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin-top: 15px;
+        font-size: 15px;
+      }
+
+      button {
+        margin-top: 20px;
+        width: 100%;
+        padding: 12px;
+        border: none;
+        background: #1a73e8;
+        color: white;
+        font-size: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #155ab6;
+      }
+
+      #result {
+        margin-top: 20px;
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      footer {
+        text-align: center;
+        margin-top: 25px;
+        font-size: 13px;
+        color: #555;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1>URL Safety Checker</h1>
+
+      <input id="urlInput" type="text" placeholder="Enter URL" />
+
+      <button onclick="checkURL()">Check Safety</button>
+
+      <div id="result"></div>
+
+      <footer>
+        Project by <b>Mohammed Muaaviya</b> & <b>Mohammed Saayem Riyaz</b>
+      </footer>
+    </div>
+    <script>
+      function getVerdict(url) {
+        const suspiciousWords = [
+          "login",
+          "verify",
+          "update",
+          "free",
+          "bonus",
+          "win",
+          "gift",
+        ];
+        let score = 0;
+        if (/\d+\.\d+\.\d+\.\d+/.test(url)) score++;
+        if (url.includes("@")) score++;
+        if (url.endsWith(".exe")) score++;
+        if (suspiciousWords.some((w) => url.toLowerCase().includes(w))) score++;
+        if (url.length > 70) score++;
+        if (score === 0) return "Safe Link";
+        else if (score <= 2) return "Suspicious";
+        else return "Dangerous";
+      }
+
+      function checkURL() {
+        const url = document.getElementById("urlInput").value.trim();
+        const resultBox = document.getElementById("result");
+
+        if (url === "") {
+          resultBox.style.color = "black";
+          resultBox.innerHTML = "Please enter a URL.";
+          return;
+        }
+        const verdict = getVerdict(url);
+        if (verdict === "Safe Link") resultBox.style.color = "green";
+        else if (verdict === "Suspicious") resultBox.style.color = "#e0a800";
+        else resultBox.style.color = "red";
+
+        resultBox.innerHTML = verdict;
+      }
+    </script>
+  </body>
+</html>
